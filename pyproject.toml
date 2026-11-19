@@ -12,6 +12,7 @@ dependencies = [
     "spacy>=3.8.16",
     "torch>=2.14.1",
     "torchvision>=0.29.1",
+    "tqdm>=4.70.1",
     "uvicorn>=0.54.0",
 ]
 

@@ -1523,6 +1523,7 @@ dependencies = [
     { name = "spacy" },
     { name = "torch" },
     { name = "torchvision" },
+    { name = "tqdm" },
     { name = "uvicorn" },
 ]
 
@@ -1535,6 +1536,7 @@ requires-dist = [
     { name = "spacy", specifier = ">=3.8.16" },
     { name = "torch", specifier = ">=2.14.1" },
     { name = "torchvision", specifier = ">=0.29.1" },
+    { name = "tqdm", specifier = ">=4.70.1" },
     { name = "uvicorn", specifier = ">=0.54.0" },
 ]
 

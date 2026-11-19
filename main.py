@@ -95,3 +95,35 @@ def generate_digits(n: int = 16):
     to_pil_image(grid).save(buf, format="PNG")
     buf.seek(0)
     return StreamingResponse(buf, media_type="image/png")
+
+
+import io
+import torch
+from fastapi.responses import Response
+from torchvision.utils import save_image
+from app.diffusion import UNet, sample as diffusion_sample
+from app.ebm import EnergyNet, sample_ebm
+
+diff_model = UNet()
+diff_model.load_state_dict(torch.load("app/diffusion.pth", map_location="cpu"))
+diff_model.eval()
+
+ebm_model = EnergyNet()
+ebm_model.load_state_dict(torch.load("app/ebm.pth", map_location="cpu"))
+ebm_model.eval()
+
+
+def to_png(x):
+    buf = io.BytesIO()
+    save_image((x + 1) / 2, buf, format="png")
+    return Response(content=buf.getvalue(), media_type="image/png")
+
+
+@app.get("/generate_diffusion")
+def generate_diffusion():
+    return to_png(diffusion_sample(diff_model, 1))
+
+
+@app.get("/generate_ebm")
+def generate_ebm():
+    return to_png(sample_ebm(ebm_model, 1))
