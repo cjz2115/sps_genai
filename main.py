@@ -127,3 +127,35 @@ def generate_diffusion():
 @app.get("/generate_ebm")
 def generate_ebm():
     return to_png(sample_ebm(ebm_model, 1))
+
+
+# ---- Assignment 5: LLM endpoints ----
+from app.llm import load_model, generate_answer
+
+
+class LLMRequest(BaseModel):
+    start_word: str
+    length: int
+
+
+llm_cache = {}
+
+
+def get_llm(folder_name):
+    if folder_name not in llm_cache:
+        llm_cache[folder_name] = load_model(folder_name)
+    return llm_cache[folder_name]
+
+
+@app.post("/generate_with_llm")
+def generate_with_llm(request: LLMRequest):
+    tokenizer, model = get_llm("llm_model")
+    generated_text = generate_answer(tokenizer, model, request.start_word, request.length)
+    return {"generated_text": generated_text}
+
+
+@app.post("/generate_with_rl_llm")
+def generate_with_rl_llm(request: LLMRequest):
+    tokenizer, model = get_llm("rl_model")
+    generated_text = generate_answer(tokenizer, model, request.start_word, request.length)
+    return {"generated_text": generated_text}
